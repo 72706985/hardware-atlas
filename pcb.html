@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>基础电路与 PCB 设计图谱 · PCB Circuit Atlas</title>
+<meta name="description" content="硬件工程师必学的基础开发板 PCB 设计：LDO 稳压、Buck 降压、Boost 升压、防反接与锂电充电、STM32/ESP32/RP2040 最小系统板与 PCB Layout 要点。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='8' width='48' height='48' rx='8' fill='%23fbbf24'/%3E%3Cpath d='M18 44V26l10-10h18M46 20v24H30' fill='none' stroke='%230a0f14' stroke-width='4.5' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='44' r='4' fill='%230a0f14'/%3E%3Ccircle cx='46' cy='20' r='4' fill='%230a0f14'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="pcb-theme">
+<header class="topbar">
+  <div class="brand">
+    <div class="logo"><svg viewBox="0 0 32 32" width="22" height="22"><path d="M6 24V13l5-5h12M25 9v15H14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="6" cy="24" r="2.5" fill="currentColor"/><circle cx="25" cy="9" r="2.5" fill="currentColor"/><circle cx="14" cy="24" r="2.5" fill="currentColor"/></svg></div>
+    <div>
+      <h1>电路与 PCB 图谱</h1>
+      <small>PCB Circuit Atlas · 电源 / 稳压 / 最小系统</small>
+    </div>
+    <div class="atlas-nav">
+      <a class="atlas-switch" href="index.html" title="返回首页仪表盘">首页</a>
+      <a class="atlas-switch" href="boards.html" title="切换到开发板族谱">开发板</a>
+      <a class="atlas-switch" href="components.html" title="切换到电子元器件图谱">元器件</a>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="搜索电路 / 芯片：AMS1117、Buck 降压、STM32 最小系统、Type-C、防反接 …  （按 / 聚焦）" autocomplete="off" spellcheck="false">
+    <div id="results" class="results"></div>
+  </div>
+  <nav class="modes" id="modes">
+    <button data-mode="cat" class="active">按电路分类</button>
+    <button data-mode="tier">按学习阶段</button>
+    <button data-mode="volt">按电压域</button>
+    <button data-mode="chip">按核心芯片</button>
+  </nav>
+</header>
+
+<main>
+  <section id="stage">
+    <svg id="tree" xmlns="http://www.w3.org/2000/svg">
+      <g id="viewport"><g id="links"></g><g id="nodes"></g></g>
+    </svg>
+    <div class="toolbar">
+      <button id="expandAll" title="展开所有分支">展开全部</button>
+      <button id="collapseAll" title="折叠到第一层">折叠</button>
+      <button id="zoomIn" title="放大">＋</button>
+      <button id="zoomOut" title="缩小">－</button>
+      <button id="fit" title="让整棵树适应窗口">适应窗口</button>
+      <label class="chk" title="只显示画第一块开发板必学的核心电路"><input type="checkbox" id="onlyHot"> <span>★ 只看必学基础</span></label>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="stats" id="stats"></div>
+    <div class="hint">滚轮缩放 · 拖拽平移 · 点击节点查看原理图与 PCB 布局要点</div>
+  </section>
+
+  <aside id="panel">
+    <button id="closePanel" class="close-panel" aria-label="关闭">×</button>
+    <div id="panelBody"></div>
+  </aside>
+</main>
+
+<script src="pcb-data/meta.js"></script>
+<script src="pcb-data/svg-art.js"></script>
+<script src="pcb-data/power.js"></script>
+<script src="pcb-data/minsys.js"></script>
+<script src="pcb-data/interface.js"></script>
+<script src="pcb-app.js"></script>
+</body>
+</html>

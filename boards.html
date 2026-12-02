@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>开发板族谱 · Dev Board Atlas</title>
+<meta name="description" content="用树状图浏览有史以来的主流开发板、MCU、SBC 与 FPGA：按厂商、内核架构、类型、年代、地区分支。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='8' width='48' height='48' rx='8' fill='%232ee6a6'/%3E%3Crect x='20' y='20' width='24' height='24' rx='3' fill='%230a0f14'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo"><svg viewBox="0 0 32 32" width="22" height="22"><rect x="8" y="8" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8V3M16 8V3M20 8V3M12 29v-5M16 29v-5M20 29v-5M3 12h5M3 16h5M3 20h5M24 12h5M24 16h5M24 20h5" stroke="currentColor" stroke-width="2"/></svg></div>
+    <div>
+      <h1>开发板族谱</h1>
+      <small>Dev Board Atlas · 从 8051 到 RISC-V</small>
+    </div>
+    <div class="atlas-nav">
+      <a class="atlas-switch" href="index.html" title="返回首页仪表盘">首页</a>
+      <a class="atlas-switch" href="components.html" title="切换到电子元器件图谱">元器件</a>
+      <a class="atlas-switch" href="pcb.html" title="切换到基础电路与 PCB 设计图谱">电路/PCB</a>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="搜索型号 / 厂商 / 内核：STM32F103、ESP32、RISC-V …  （按 / 聚焦）" autocomplete="off" spellcheck="false">
+    <div id="results" class="results"></div>
+  </div>
+  <nav class="modes" id="modes">
+    <button data-mode="vendor" class="active">按厂商</button>
+    <button data-mode="arch">按内核架构</button>
+    <button data-mode="type">按类型</button>
+    <button data-mode="era">按年代</button>
+    <button data-mode="region">按国家/地区</button>
+  </nav>
+</header>
+
+<main>
+  <section id="stage">
+    <svg id="tree" xmlns="http://www.w3.org/2000/svg">
+      <g id="viewport"><g id="links"></g><g id="nodes"></g></g>
+    </svg>
+    <div class="toolbar">
+      <button id="expandAll" title="展开所有分支">展开全部</button>
+      <button id="collapseAll" title="折叠到第一层">折叠</button>
+      <button id="zoomIn" title="放大">＋</button>
+      <button id="zoomOut" title="缩小">－</button>
+      <button id="fit" title="让整棵树适应窗口">适应窗口</button>
+      <label class="chk" title="只显示适合入门学习的型号"><input type="checkbox" id="onlyHot"> <span>★ 只看新手推荐</span></label>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="stats" id="stats"></div>
+    <div class="hint">滚轮缩放 · 拖拽平移 · 点击节点展开 / 查看详情</div>
+  </section>
+
+  <aside id="panel">
+    <button id="closePanel" class="close-panel" aria-label="关闭">×</button>
+    <div id="panelBody"></div>
+  </aside>
+</main>
+
+<script src="data/meta.js"></script>
+<script src="data/mcu.js"></script>
+<script src="data/wireless-maker.js"></script>
+<script src="data/sbc.js"></script>
+<script src="data/fpga.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
